@@ -1,102 +1,418 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HERM0NIC</title>
+<title>HERM0NIC // SYSTEM</title>
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
-  background: #020403;
-  color: #00ff66;
+  min-height: 100vh;
+  background: #010302;
+  color: #00ff72;
   font-family: monospace;
-  text-align: center;
+  overflow: hidden;
 }
+
 #login {
   position: fixed;
   inset: 0;
-  background: #020403;
-  display: grid;
-  place-content: center;
+  z-index: 10;
+  background: radial-gradient(ellipse at center,#102019 0%,#030705 48%,#000 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
-  z-index: 5;
 }
-h1 { letter-spacing: 8px; text-shadow: 0 0 15px #00ff66; }
-input, button {
-  background: #050b07;
-  color: #00ff66;
-  border: 1px solid #00ff66;
+
+#snakeCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    transparent 0px, transparent 3px,
+    #0008 4px
+  );
+  z-index: 2;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(transparent 20%,#000c 100%);
+  z-index: 2;
+}
+
+.panel {
+  position: relative;
+  z-index: 3;
+  width: min(90%,420px);
+  padding: 35px 22px;
+  text-align: center;
+  background: #020805d9;
+  border: 1px solid #087b43;
+  box-shadow: 0 0 35px #00ff3930,inset 0 0 25px #00ff3910;
+}
+
+h1 {
+  font-size: 32px;
+  letter-spacing: 9px;
+  color: #a0ffb9;
+  text-shadow: 0 0 8px #00ff55,0 0 25px #00ff55;
+}
+
+.warning {
+  color: #a3b8a8;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+input,button {
+  background: #020b06;
+  color: #8dffad;
+  border: 1px solid #16834a;
   padding: 14px;
   font-family: monospace;
-  margin: 8px;
+  outline: none;
 }
-button { cursor: pointer; }
-.snake {
-  position: absolute;
-  color: #00ff66;
-  font-size: 28px;
-  animation: slither 7s linear infinite;
+
+input:focus {
+  border-color: #00ff66;
+  box-shadow: 0 0 15px #00ff5540;
 }
-@keyframes slither {
-  from { transform: translateX(-120vw) rotate(0deg); }
-  to { transform: translateX(120vw) rotate(360deg); }
+
+button {
+  cursor: pointer;
+  letter-spacing: 2px;
 }
-#browser { display: none; padding: 30px; }
-#message { color: red; font-size: 25px; }
-body.error { animation: flash .2s 5; }
-@keyframes flash {
-  50% { background: red; }
+
+button:hover {
+  background: #07371d;
+  box-shadow: 0 0 15px #00ff5570;
+}
+
+#password {
+  width: 90%;
+  margin: 20px 0 10px;
+  text-align: center;
+}
+
+#message {
+  min-height: 20px;
+  color: #ff3434;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+body.glitch #login {
+  animation: redglitch .16s 6;
+}
+
+@keyframes redglitch {
+  50% { filter: sepia(1) saturate(8) hue-rotate(300deg); }
+}
+
+#browser {
+  display: none;
+  min-height: 100vh;
+  padding: 55px 15px 25px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%,#10291a,transparent 60%),
+    #020503;
+}
+
+#browser h1 {
+  color: #00ff70;
+}
+
+#url {
+  width: min(90%,390px);
+  margin-top: 25px;
+}
+
+#suggestions {
+  display: none;
+  width: min(90%,390px);
+  margin: 0 auto;
+  text-align: left;
+  border: 1px solid #087b43;
+  background: #020a05;
+}
+
+.suggestion {
+  padding: 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #173b25;
+}
+
+.suggestion:hover {
+  background: #12351e;
+}
+
+.suggestion small {
+  display: block;
+  color: #6cbb83;
+  margin-top: 5px;
+}
+
+#preview {
+  margin: 22px auto;
+  color: #78c98d;
+  overflow-wrap: anywhere;
+}
+
+#preview a {
+  color: #00ff72;
+}
+
+#footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 17px;
+  background: #010302;
+  border-top: 1px solid #165b34;
+  color: #718477;
+  font-size: 12px;
+}
+
+#footer a {
+  color: #00ff72;
+  text-decoration: none;
 }
 </style>
 </head>
 <body>
+
 <div id="login">
-  <span class="snake" style="top:15%">🐍</span>
-  <span class="snake" style="top:70%;animation-delay:2s">🐍</span>
-  <h1>HERM0NIC</h1>
-  <p>UNAUTHORIZED ACCESS DETECTED</p>
-  <input id="password" type="password" placeholder="ENTER PASSWORD">
-  <button onclick="unlock()">ACCESS SYSTEM</button>
-  <p id="message"></p>
+  <canvas id="snakeCanvas"></canvas>
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+
+  <div class="panel">
+    <h1>HERM0NIC</h1>
+    <p class="warning">UNKNOWN ENTITY DETECTED</p>
+    <p class="warning">SYSTEM ACCESS REQUIRED</p>
+    <input id="password" type="password" placeholder="ENTER PASSWORD">
+    <br>
+    <button onclick="unlock()">ENTER SYSTEM</button>
+    <p id="message"></p>
+  </div>
 </div>
 
 <div id="browser">
   <h1>HERM0NIC</h1>
-  <p>SYSTEM ONLINE</p>
-  <input id="url" placeholder="Enter a website address">
+  <p class="warning">SYSTEM ONLINE // CONNECTION READY</p>
+
+  <input id="url" placeholder="Search or enter a website..."
+    autocomplete="off" oninput="showSuggestions()"
+    onkeydown="handleKey(event)">
   <button onclick="visit()">CONNECT</button>
-  <p>HERM0NIC BROWSER INTERFACE</p>
+
+  <div id="suggestions"></div>
+  <div id="preview">AWAITING DESTINATION...</div>
+
+  <div id="footer">
+    SYSTEM STATUS: ONLINE |
+    FOLLOW <a href="https://www.instagram.com/massjr/"
+    target="_blank" rel="noopener noreferrer">@massjr</a> ON INSTAGRAM
+  </div>
 </div>
 
 <script>
+// PIXEL SERPENT ANIMATION
+const canvas = document.getElementById("snakeCanvas");
+const ctx = canvas.getContext("2d");
+const W = 400, H = 240;
+canvas.width = W;
+canvas.height = H;
+
+let frame = 0;
+
+function drawSnake() {
+  ctx.clearRect(0,0,W,H);
+  frame += 0.018;
+
+  // One long moving body
+  const points = [];
+
+  for(let i=0;i<65;i++) {
+    const t = i/64;
+    const x = 440 - t*520 + Math.sin(frame*1.2-t*5)*8;
+    const y = 120 + Math.sin(t*7+frame)*35
+                    + Math.sin(t*13-frame*.7)*12;
+    points.push({x,y});
+  }
+
+  // Shadow beneath the serpent
+  ctx.lineCap = "round";
+  for(let i=0;i<points.length-1;i++) {
+    const a=points[i],b=points[i+1];
+    ctx.strokeStyle="#000";
+    ctx.lineWidth=22*(1-i/80);
+    ctx.beginPath();
+    ctx.moveTo(a.x+4,a.y+5);
+    ctx.lineTo(b.x+4,b.y+5);
+    ctx.stroke();
+  }
+
+  // Thick segmented body
+  for(let i=points.length-1;i>=0;i--) {
+    const p=points[i];
+    const thickness=17*(1-i/90)+3;
+    ctx.fillStyle=i%2===0?"#174d2b":"#0c321d";
+    ctx.fillRect(Math.round(p.x-thickness/2),
+      Math.round(p.y-thickness/2),
+      Math.round(thickness),Math.round(thickness));
+
+    // Pixel scale details
+    if(i%2===0) {
+      ctx.fillStyle="#438b4c";
+      ctx.fillRect(Math.round(p.x-3),Math.round(p.y-3),3,3);
+      ctx.fillStyle="#06190d";
+      ctx.fillRect(Math.round(p.x+3),Math.round(p.y+2),3,3);
+    }
+  }
+
+  // Serpent head
+  const head=points[0];
+  ctx.fillStyle="#164b28";
+  ctx.fillRect(head.x-14,head.y-12,25,24);
+  ctx.fillRect(head.x-19,head.y-7,12,14);
+  ctx.fillStyle="#376d38";
+  ctx.fillRect(head.x-8,head.y-15,17,5);
+
+  // Glowing eyes
+  ctx.shadowColor="#ff3030";
+  ctx.shadowBlur=14;
+  ctx.fillStyle="#ff3434";
+  ctx.fillRect(head.x-5,head.y-7,4,4);
+  ctx.fillRect(head.x+5,head.y-7,4,4);
+  ctx.shadowBlur=0;
+
+  // Jaw line
+  ctx.fillStyle="#020602";
+  ctx.fillRect(head.x-12,head.y+6,19,3);
+
+  requestAnimationFrame(drawSnake);
+}
+drawSnake();
+
 function unlock() {
-  const p = document.getElementById("password").value;
-  if (p === "massjrinsta") {
-    document.getElementById("login").style.display = "none";
-    document.getElementById("browser").style.display = "block";
+  const password=document.getElementById("password").value;
+  if(password==="massjrinsta") {
+    document.getElementById("login").style.display="none";
+    document.getElementById("browser").style.display="block";
+    document.body.style.overflow="auto";
   } else {
-    document.body.classList.add("error");
-    document.getElementById("message").textContent = "🐍 TRY AGAIN";
-    setTimeout(() => {
-      document.body.classList.remove("error");
-      document.getElementById("message").textContent = "";
-    }, 1300);
+    document.body.classList.add("glitch");
+    document.getElementById("message").textContent="ACCESS DENIED";
+    setTimeout(()=>{
+      document.body.classList.remove("glitch");
+      document.getElementById("message").textContent="";
+    },1200);
   }
 }
+
+document.getElementById("password").addEventListener("keydown",e=>{
+  if(e.key==="Enter") unlock();
+});
+
+const sites=[
+  {name:"YouTube",url:"https://www.youtube.com"},
+  {name:"Google",url:"https://www.google.com"},
+  {name:"Instagram",url:"https://www.instagram.com"},
+  {name:"TikTok",url:"https://www.tiktok.com"},
+  {name:"Discord",url:"https://discord.com"},
+  {name:"Wikipedia",url:"https://www.wikipedia.org"}
+];
+
+function showSuggestions() {
+  const value=document.getElementById("url").value.trim().toLowerCase();
+  const box=document.getElementById("suggestions");
+  box.innerHTML="";
+  if(!value){box.style.display="none";return;}
+
+  const matches=sites.filter(s=>
+    s.name.toLowerCase().includes(value) ||
+    s.url.toLowerCase().includes(value)
+  );
+
+  matches.forEach(site=>{
+    const item=document.createElement("div");
+    item.className="suggestion";
+    item.textContent=site.name+" — "+site.url;
+    item.onclick=()=>{
+      document.getElementById("url").value=site.url;
+      box.style.display="none";
+      document.getElementById("preview").textContent=site.url;
+    };
+    box.appendChild(item);
+  });
+
+  if(!matches.length){
+    const item=document.createElement("div");
+    item.className="suggestion";
+    item.textContent="Search Google for: "+value;
+    item.onclick=()=>{
+      document.getElementById("url").value=
+        "https://www.google.com/search?q="+encodeURIComponent(value);
+      box.style.display="none";
+      visit();
+    };
+    box.appendChild(item);
+  }
+  box.style.display="block";
+}
+
+function handleKey(e) {
+  if(e.key==="Enter") visit();
+  if(e.key==="Escape")
+    document.getElementById("suggestions").style.display="none";
+}
+
 function visit() {
-  let address = document.getElementById("url").value.trim();
-  if (!address) return;
-  if (!/^https?:\/\//i.test(address)) address = "https://" + address;
+  let value=document.getElementById("url").value.trim();
+  if(!value)return;
+
+  const match=sites.find(s=>s.name.toLowerCase()===value.toLowerCase());
+  let address;
+
+  if(match) address=match.url;
+  else if(/^https?:\/\//i.test(value)) address=value;
+  else if(/^[a-z0-9-]+\.[a-z]{2,}/i.test(value))
+    address="https://"+value;
+  else address="https://www.google.com/search?q="+encodeURIComponent(value);
+
   try {
-    const parsed = new URL(address);
-    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return;
-    window.open(parsed.href, "_blank");
+    const parsed=new URL(address);
+    if(!["https:","http:"].includes(parsed.protocol))return;
+
+    document.getElementById("preview").textContent=
+      "DESTINATION: "+parsed.href;
+    document.getElementById("suggestions").style.display="none";
+    window.open(parsed.href,"_blank","noopener");
   } catch {
-    alert("INVALID ADDRESS");
+    document.getElementById("preview").textContent="INVALID ADDRESS";
   }
 }
 </script>
 </body>
 </html>
+
+
+  
