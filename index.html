@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HERM0NIC</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #020403;
+  color: #00ff66;
+  font-family: monospace;
+  text-align: center;
+}
+#login {
+  position: fixed;
+  inset: 0;
+  background: #020403;
+  display: grid;
+  place-content: center;
+  overflow: hidden;
+  z-index: 5;
+}
+h1 { letter-spacing: 8px; text-shadow: 0 0 15px #00ff66; }
+input, button {
+  background: #050b07;
+  color: #00ff66;
+  border: 1px solid #00ff66;
+  padding: 14px;
+  font-family: monospace;
+  margin: 8px;
+}
+button { cursor: pointer; }
+.snake {
+  position: absolute;
+  color: #00ff66;
+  font-size: 28px;
+  animation: slither 7s linear infinite;
+}
+@keyframes slither {
+  from { transform: translateX(-120vw) rotate(0deg); }
+  to { transform: translateX(120vw) rotate(360deg); }
+}
+#browser { display: none; padding: 30px; }
+#message { color: red; font-size: 25px; }
+body.error { animation: flash .2s 5; }
+@keyframes flash {
+  50% { background: red; }
+}
+</style>
+</head>
+<body>
+<div id="login">
+  <span class="snake" style="top:15%">🐍</span>
+  <span class="snake" style="top:70%;animation-delay:2s">🐍</span>
+  <h1>HERM0NIC</h1>
+  <p>UNAUTHORIZED ACCESS DETECTED</p>
+  <input id="password" type="password" placeholder="ENTER PASSWORD">
+  <button onclick="unlock()">ACCESS SYSTEM</button>
+  <p id="message"></p>
+</div>
+
+<div id="browser">
+  <h1>HERM0NIC</h1>
+  <p>SYSTEM ONLINE</p>
+  <input id="url" placeholder="Enter a website address">
+  <button onclick="visit()">CONNECT</button>
+  <p>HERM0NIC BROWSER INTERFACE</p>
+</div>
+
+<script>
+function unlock() {
+  const p = document.getElementById("password").value;
+  if (p === "massjrinsta") {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("browser").style.display = "block";
+  } else {
+    document.body.classList.add("error");
+    document.getElementById("message").textContent = "🐍 TRY AGAIN";
+    setTimeout(() => {
+      document.body.classList.remove("error");
+      document.getElementById("message").textContent = "";
+    }, 1300);
+  }
+}
+function visit() {
+  let address = document.getElementById("url").value.trim();
+  if (!address) return;
+  if (!/^https?:\/\//i.test(address)) address = "https://" + address;
+  try {
+    const parsed = new URL(address);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return;
+    window.open(parsed.href, "_blank");
+  } catch {
+    alert("INVALID ADDRESS");
+  }
+}
+</script>
+</body>
+</html>
