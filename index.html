@@ -1,4 +1,475 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HERM0NIC // UNKNOWN ENTITY</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #000;
+  color: #a2ffad;
+  font-family: monospace;
+  overflow: hidden;
+}
+
+/* HORROR BACKGROUND */
+#login {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #000;
+}
+
+.snake-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(#101b11,#000 75%);
+}
+
+.snake-art {
+  position: absolute;
+  width: 110%;
+  height: 110%;
+  left: -5%;
+  top: -5%;
+  object-fit: cover;
+  object-position: center;
+  opacity: .82;
+  filter: brightness(.48) contrast(1.35) saturate(.8);
+  animation: breathing 6s ease-in-out infinite,
+             snakeMove 10s ease-in-out infinite;
+}
+
+@keyframes breathing {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+
+@keyframes snakeMove {
+  0%,100% { margin-left: 0; }
+  50% { margin-left: -1.2%; }
+}
+
+/* ANIMATED TONGUE */
+.snake-tongue {
+  position: absolute;
+  left: 22%;
+  top: 57%;
+  width: 5px;
+  height: 45px;
+  background: #8d0808;
+  border-radius: 50%;
+  transform-origin: top center;
+  opacity: 0;
+  animation: tongueFlick 2.5s ease-in-out infinite;
+  box-shadow: 0 0 10px #ff0000;
+}
+
+.snake-tongue:before,
+.snake-tongue:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 3px;
+  height: 16px;
+  background: #c20b0b;
+}
+
+.snake-tongue:before {
+  left: -3px;
+  transform: rotate(-30deg);
+}
+
+.snake-tongue:after {
+  right: -3px;
+  transform: rotate(30deg);
+}
+
+@keyframes tongueFlick {
+  0%,65%,100% {
+    transform: scaleY(.1);
+    opacity: 0;
+  }
+  72% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  82% {
+    transform: scaleY(.4);
+    opacity: .9;
+  }
+}
+
+/* DARK ATMOSPHERE */
+.scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    transparent 0px,
+    transparent 3px,
+    #0009 4px
+  );
+  z-index: 2;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(transparent 10%,#000d 100%);
+}
+
+/* LOGIN PANEL */
+.panel {
+  position: relative;
+  z-index: 3;
+  width: min(90%,420px);
+  padding: 35px 20px;
+  text-align: center;
+  background: #000b;
+  border: 1px solid #315a38;
+  box-shadow: 0 0 40px #000;
+  backdrop-filter: blur(3px);
+}
+
+h1 {
+  color: #9cffaa;
+  letter-spacing: 9px;
+  font-size: 32px;
+  text-shadow: 0 0 12px #00ff55;
+}
+
+.warning {
+  color: #a0b8a4;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+input,button {
+  background: #010402;
+  color: #a2ffad;
+  border: 1px solid #3a7544;
+  padding: 14px;
+  font-family: monospace;
+  outline: none;
+}
+
+input:focus {
+  border-color: #9cffaa;
+  box-shadow: 0 0 12px #00ff3950;
+}
+
+button {
+  cursor: pointer;
+  letter-spacing: 2px;
+}
+
+button:hover {
+  background: #142318;
+  box-shadow: 0 0 15px #00ff3940;
+}
+
+#password {
+  width: 90%;
+  margin: 20px 0 10px;
+  text-align: center;
+}
+
+#message {
+  min-height: 20px;
+  color: #ff2525;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+body.glitch #login {
+  animation: redglitch .15s 7;
+}
+
+@keyframes redglitch {
+  50% { filter: sepia(1) saturate(9) hue-rotate(300deg); }
+}
+
+/* BROWSER */
+#browser {
+  display: none;
+  min-height: 100vh;
+  padding: 55px 15px 90px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at top,#102016,transparent 60%),
+    #010201;
+  overflow-y: auto;
+}
+
+#browser h1 {
+  color: #8aff9b;
+}
+
+#url {
+  width: min(85%,390px);
+  margin-top: 25px;
+}
+
+#suggestions {
+  display: none;
+  width: min(85%,390px);
+  margin: 0 auto;
+  text-align: left;
+  border: 1px solid #31563a;
+  background: #020604;
+}
+
+.suggestion {
+  padding: 13px;
+  cursor: pointer;
+  border-bottom: 1px solid #17281b;
+}
+
+.suggestion:hover {
+  background: #102016;
+}
+
+.suggestion small {
+  display: block;
+  color: #718d77;
+  margin-top: 5px;
+}
+
+#preview {
+  margin: 22px auto;
+  color: #819987;
+  overflow-wrap: anywhere;
+}
+
+#footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 17px;
+  background: #010201;
+  border-top: 1px solid #203c27;
+  color: #718477;
+  font-size: 12px;
+}
+
+#footer a {
+  color: #a4ffb0;
+  text-decoration: none;
+}
+
+@media(max-width:600px) {
+  h1 { font-size: 25px; }
+  .snake-tongue { left: 22%; top: 55%; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div id="login">
+
+  <div class="snake-scene">
+    <img class="snake-art" src="snake.png" alt="">
+    <div class="snake-tongue"></div>
+  </div>
+
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+
+  <div class="panel">
+    <h1>HERM0NIC</h1>
+    <p class="warning">UNKNOWN ENTITY DETECTED</p>
+    <p class="warning">SYSTEM ACCESS REQUIRED</p>
+
+    <input id="password"
+      type="password"
+      placeholder="ENTER PASSWORD">
+
+    <br>
+
+    <button onclick="unlock()">ENTER SYSTEM</button>
+    <p id="message"></p>
+  </div>
+</div>
+
+<!-- BROWSER -->
+<div id="browser">
+
+  <h1>HERM0NIC</h1>
+  <p class="warning">SYSTEM ONLINE // CONNECTION READY</p>
+
+  <input id="url"
+    placeholder="Search or enter a website..."
+    autocomplete="off"
+    oninput="showSuggestions()"
+    onkeydown="handleKey(event)">
+
+  <button onclick="visit()">CONNECT</button>
+
+  <div id="suggestions"></div>
+  <div id="preview">AWAITING DESTINATION...</div>
+
+  <div id="footer">
+    SYSTEM STATUS: ONLINE |
+    FOLLOW
+    <a href="https://www.instagram.com/_massjr_/"
+       target="_blank" rel="noopener noreferrer">@_massjr_</a>
+    ON INSTAGRAM
+  </div>
+
+</div>
+
+<script>
+
+/* PASSWORD */
+function unlock() {
+  const password = document.getElementById("password").value;
+
+  if(password === "massjrinsta") {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("browser").style.display = "block";
+    document.body.style.overflow = "auto";
+  } else {
+    document.body.classList.add("glitch");
+    document.getElementById("message").textContent = "ACCESS DENIED";
+
+    setTimeout(() => {
+      document.body.classList.remove("glitch");
+      document.getElementById("message").textContent = "";
+    }, 1200);
+  }
+}
+
+document.getElementById("password").addEventListener("keydown",e => {
+  if(e.key === "Enter") unlock();
+});
+
+/* WEBSITE SUGGESTIONS */
+const sites = [
+  {name:"YouTube",url:"https://www.youtube.com"},
+  {name:"Google",url:"https://www.google.com"},
+  {name:"Instagram",url:"https://www.instagram.com"},
+  {name:"TikTok",url:"https://www.tiktok.com"},
+  {name:"Discord",url:"https://discord.com"},
+  {name:"Wikipedia",url:"https://www.wikipedia.org"},
+  {name:"Reddit",url:"https://www.reddit.com"},
+  {name:"Twitch",url:"https://www.twitch.tv"}
+];
+
+function showSuggestions() {
+  const value = document.getElementById("url").value.trim().toLowerCase();
+  const box = document.getElementById("suggestions");
+
+  box.innerHTML = "";
+
+  if(!value) {
+    box.style.display = "none";
+    return;
+  }
+
+  const matches = sites.filter(s =>
+    s.name.toLowerCase().includes(value) ||
+    s.url.toLowerCase().includes(value)
+  );
+
+  matches.forEach(site => {
+    const item = document.createElement("div");
+    item.className = "suggestion";
+    item.textContent = site.name + " — " + site.url;
+
+    item.onclick = () => {
+      document.getElementById("url").value = site.url;
+      box.style.display = "none";
+      document.getElementById("preview").textContent = site.url;
+    };
+
+    box.appendChild(item);
+  });
+
+  if(!matches.length) {
+    const item = document.createElement("div");
+    item.className = "suggestion";
+    item.textContent = "Search Google for: " + value;
+
+    item.onclick = () => {
+      document.getElementById("url").value =
+        "https://www.google.com/search?q=" +
+        encodeURIComponent(value);
+      box.style.display = "none";
+      visit();
+    };
+
+    box.appendChild(item);
+  }
+
+  box.style.display = "block";
+}
+
+/* OPEN WEBSITES */
+function handleKey(e) {
+  if(e.key === "Enter") visit();
+
+  if(e.key === "Escape") {
+    document.getElementById("suggestions").style.display = "none";
+  }
+}
+
+function visit() {
+  let value = document.getElementById("url").value.trim();
+  if(!value) return;
+
+  const match = sites.find(s =>
+    s.name.toLowerCase() === value.toLowerCase()
+  );
+
+  let address;
+
+  if(match) {
+    address = match.url;
+  } else if(/^https?:\/\//i.test(value)) {
+    address = value;
+  } else if(/^[a-z0-9-]+\.[a-z]{2,}/i.test(value)) {
+    address = "https://" + value;
+  } else {
+    address = "https://www.google.com/search?q=" +
+      encodeURIComponent(value);
+  }
+
+  try {
+    const parsed = new URL(address);
+
+    if(!["https:","http:"].includes(parsed.protocol)) return;
+
+    document.getElementById("preview").textContent =
+      "DESTINATION: " + parsed.href;
+
+    document.getElementById("suggestions").style.display = "none";
+
+    window.open(parsed.href,"_blank","noopener");
+  } catch {
+    document.getElementById("preview").textContent = "INVALID ADDRESS";
+  }
+}
+
+</script>
+</body>
+</html>
+
 
 
 
