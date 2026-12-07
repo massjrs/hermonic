@@ -16,7 +16,6 @@ body {
   font-family: monospace;
 }
 
-/* LOGIN */
 #login {
   position: fixed;
   inset: 0;
@@ -74,12 +73,6 @@ body {
   text-align: center;
   pointer-events: auto;
   caret-color: #9cffaa;
-}
-
-#password:focus {
-  background: transparent;
-  border: none;
-  box-shadow: none;
 }
 
 #enterButton {
@@ -209,6 +202,25 @@ h1 {
   background: white;
 }
 
+#fallback {
+  display: none;
+  max-width: 600px;
+  margin: 12px auto;
+  padding: 15px;
+  border: 1px solid #31563a;
+  background: #050b06;
+  color: #a2ffad;
+}
+
+#fallback p {
+  font-size: 12px;
+  color: #819987;
+}
+
+#fallback button {
+  margin-top: 8px;
+}
+
 .footer {
   padding: 20px;
   color: #718477;
@@ -234,7 +246,6 @@ h1 {
 <!-- LOGIN SCREEN -->
 <div id="login">
   <img class="snake-art" src="snake.png" alt="HERM0NIC">
-
   <div class="scanlines"></div>
 
   <div class="password-overlay">
@@ -287,6 +298,17 @@ h1 {
     SELECT A WEBSITE OR SEARCH SOMETHING
   </p>
 
+  <div id="fallback">
+    <strong>WEBSITE MAY NOT DISPLAY HERE</strong>
+    <p>
+      This website may block embedded viewing.
+      You can try opening it separately.
+    </p>
+    <button class="action" onclick="openExternal()">
+      OPEN WEBSITE ↗
+    </button>
+  </div>
+
   <div class="frame-wrap">
     <iframe
       id="webview"
@@ -308,7 +330,6 @@ h1 {
 
 <script>
 
-/* APPROVED WEBSITES ONLY */
 const approvedSites = {
   "google": "https://www.google.com",
   "youtube": "https://www.youtube.com",
@@ -322,6 +343,7 @@ const approvedSites = {
 };
 
 let currentAddress = "";
+let fallbackTimer = null;
 
 /* PASSWORD */
 function unlock() {
@@ -352,11 +374,26 @@ document.getElementById("password")
 function loadAddress(address, label) {
   currentAddress = address;
 
+  clearTimeout(fallbackTimer);
+
+  document.getElementById("fallback").style.display = "none";
+
   document.getElementById("url").value = label || address;
+
   document.getElementById("browserStatus").textContent =
     "LOADING: " + address;
 
   document.getElementById("webview").src = address;
+
+  // A fallback prompt, since browsers cannot reliably
+  // detect when another website blocks iframe embedding.
+  fallbackTimer = setTimeout(() => {
+    if(currentAddress === address) {
+      document.getElementById("fallback").style.display = "block";
+      document.getElementById("browserStatus").textContent =
+        "IF THE PAGE IS BLANK, TRY OPENING IT SEPARATELY";
+    }
+  }, 4000);
 }
 
 function openSite(name) {
@@ -378,7 +415,6 @@ function visit() {
     return;
   }
 
-  /* Accept only exact approved website hostnames */
   let parsed;
 
   try {
@@ -425,6 +461,8 @@ function searchGoogle(query) {
 }
 
 function goHome() {
+  clearTimeout(fallbackTimer);
+  document.getElementById("fallback").style.display = "none";
   document.getElementById("url").value = "";
   document.getElementById("browserStatus").textContent =
     "SELECT A WEBSITE OR SEARCH SOMETHING";
@@ -451,3 +489,4 @@ function openExternal() {
 
 </body>
 </html>
+
