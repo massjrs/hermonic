@@ -7,7 +7,9 @@
 <title>HERM0NIC // UNKNOWN ENTITY</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -17,7 +19,7 @@ body {
   overflow: hidden;
 }
 
-/* HORROR BACKGROUND */
+/* HORROR LOGIN BACKGROUND */
 #login {
   position: fixed;
   inset: 0;
@@ -33,7 +35,7 @@ body {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: radial-gradient(#101b11,#000 75%);
+  background: #010501;
 }
 
 .snake-art {
@@ -44,10 +46,11 @@ body {
   top: -5%;
   object-fit: cover;
   object-position: center;
-  opacity: .82;
-  filter: brightness(.48) contrast(1.35) saturate(.8);
-  animation: breathing 6s ease-in-out infinite,
-             snakeMove 10s ease-in-out infinite;
+  opacity: .98;
+  filter: brightness(.88) contrast(1.2) saturate(1.15);
+  animation:
+    breathing 6s ease-in-out infinite,
+    snakeMove 10s ease-in-out infinite;
 }
 
 @keyframes breathing {
@@ -118,7 +121,7 @@ body {
   background: repeating-linear-gradient(
     transparent 0px,
     transparent 3px,
-    #0009 4px
+    #0005 4px
   );
   z-index: 2;
 }
@@ -128,20 +131,23 @@ body {
   inset: 0;
   pointer-events: none;
   z-index: 2;
-  background: radial-gradient(transparent 10%,#000d 100%);
+  background: radial-gradient(
+    transparent 35%,
+    #0007 100%
+  );
 }
 
 /* LOGIN PANEL */
 .panel {
   position: relative;
   z-index: 3;
-  width: min(90%,420px);
-  padding: 35px 20px;
+  width: min(92%, 620px);
+  padding: 30px 24px;
   text-align: center;
-  background: #000b;
+  background: #0005;
   border: 1px solid #315a38;
-  box-shadow: 0 0 40px #000;
-  backdrop-filter: blur(3px);
+  box-shadow: 0 0 25px #0008;
+  backdrop-filter: blur(1px);
 }
 
 h1 {
@@ -182,8 +188,10 @@ button:hover {
 }
 
 #password {
-  width: 90%;
+  width: min(94%, 600px);
   margin: 20px 0 10px;
+  padding: 18px;
+  font-size: 18px;
   text-align: center;
 }
 
@@ -199,7 +207,9 @@ body.glitch #login {
 }
 
 @keyframes redglitch {
-  50% { filter: sepia(1) saturate(9) hue-rotate(300deg); }
+  50% {
+    filter: sepia(1) saturate(9) hue-rotate(300deg);
+  }
 }
 
 /* BROWSER */
@@ -242,12 +252,6 @@ body.glitch #login {
   background: #102016;
 }
 
-.suggestion small {
-  display: block;
-  color: #718d77;
-  margin-top: 5px;
-}
-
 #preview {
   margin: 22px auto;
   color: #819987;
@@ -273,6 +277,7 @@ body.glitch #login {
 
 @media(max-width:600px) {
   h1 { font-size: 25px; }
+  .panel { width: 94%; padding: 22px 12px; }
   .snake-tongue { left: 22%; top: 55%; }
 }
 </style>
@@ -284,7 +289,7 @@ body.glitch #login {
 <div id="login">
 
   <div class="snake-scene">
-    <img class="snake-art" src="snake.png" alt="">
+    <img class="snake-art" src="snake.png" alt="HERM0NIC snake">
     <div class="snake-tongue"></div>
   </div>
 
@@ -296,9 +301,12 @@ body.glitch #login {
     <p class="warning">UNKNOWN ENTITY DETECTED</p>
     <p class="warning">SYSTEM ACCESS REQUIRED</p>
 
-    <input id="password"
+    <input
+      id="password"
       type="password"
-      placeholder="ENTER PASSWORD">
+      placeholder="ENTER PASSWORD"
+      autocomplete="off"
+    >
 
     <br>
 
@@ -313,11 +321,13 @@ body.glitch #login {
   <h1>HERM0NIC</h1>
   <p class="warning">SYSTEM ONLINE // CONNECTION READY</p>
 
-  <input id="url"
+  <input
+    id="url"
     placeholder="Search or enter a website..."
     autocomplete="off"
     oninput="showSuggestions()"
-    onkeydown="handleKey(event)">
+    onkeydown="handleKey(event)"
+  >
 
   <button onclick="visit()">CONNECT</button>
 
@@ -328,7 +338,8 @@ body.glitch #login {
     SYSTEM STATUS: ONLINE |
     FOLLOW
     <a href="https://www.instagram.com/_massjr_/"
-       target="_blank" rel="noopener noreferrer">@_massjr_</a>
+       target="_blank"
+       rel="noopener noreferrer">@_massjr_</a>
     ON INSTAGRAM
   </div>
 
@@ -355,7 +366,7 @@ function unlock() {
   }
 }
 
-document.getElementById("password").addEventListener("keydown",e => {
+document.getElementById("password").addEventListener("keydown", e => {
   if(e.key === "Enter") unlock();
 });
 
@@ -461,6 +472,7 @@ function visit() {
     document.getElementById("suggestions").style.display = "none";
 
     window.open(parsed.href,"_blank","noopener");
+
   } catch {
     document.getElementById("preview").textContent = "INVALID ADDRESS";
   }
@@ -471,5 +483,5 @@ function visit() {
 </html>
 
 
-
+  
 
